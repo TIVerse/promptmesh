@@ -1,0 +1,16 @@
+id: simple_test
+name: Simple Test Graph
+
+nodes:
+  - id: greeter
+    type: llm
+    prompt_template: "Say hello to {{name}}"
+    model: gpt-4
+    temperature: 0.7
+    max_tokens: 100
+
+entry_nodes:
+  - greeter
+
+exit_nodes:
+  - greeter

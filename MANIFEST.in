@@ -1,0 +1,12 @@
+include README.md
+include LICENSE
+include CONTRIBUTING.md
+include requirements.txt
+recursive-include promptmesh *.py
+recursive-include tests *.py *.yaml *.json
+recursive-include examples *.py *.yaml
+recursive-include docs *.md
+global-exclude *.pyc
+global-exclude __pycache__
+global-exclude *.so
+global-exclude .DS_Store

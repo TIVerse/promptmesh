@@ -1,0 +1,61 @@
+id: complex_test
+name: Complex Multi-Path Graph
+
+metadata:
+  author: Test Suite
+  version: 1.0.0
+  description: Complex graph for testing advanced features
+  tags:
+    - test
+    - complex
+    - multi-path
+
+nodes:
+  - id: entry
+    type: llm
+    prompt_template: "Process: {{input}}"
+    model: gpt-4
+
+  - id: parallel_a
+    type: llm
+    prompt_template: "Path A: {{entry}}"
+    model: gpt-4
+
+  - id: parallel_b
+    type: llm
+    prompt_template: "Path B: {{entry}}"
+    model: gpt-4
+
+  - id: transform
+    type: transform
+    description: "Merge results"
+
+  - id: final
+    type: llm
+    prompt_template: "Finalize: {{transform}}"
+    model: gpt-4
+
+edges:
+  - source_id: entry
+    target_id: parallel_a
+
+  - source_id: entry
+    target_id: parallel_b
+
+  - source_id: parallel_a
+    target_id: transform
+
+  - source_id: parallel_b
+    target_id: transform
+
+  - source_id: transform
+    target_id: final
+
+entry_nodes:
+  - entry
+
+exit_nodes:
+  - final
+
+max_execution_time: 120
+max_loops: 5

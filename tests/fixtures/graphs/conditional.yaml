@@ -1,0 +1,42 @@
+id: conditional_test
+name: Conditional Test Graph
+
+nodes:
+  - id: classifier
+    type: llm
+    prompt_template: "Classify: {{input}}"
+    model: gpt-4
+    temperature: 0.3
+    cache_policy:
+      enabled: true
+      ttl_seconds: 3600
+
+  - id: path_a
+    type: llm
+    prompt_template: "Handle type A: {{input}}"
+    model: gpt-4
+
+  - id: path_b
+    type: llm
+    prompt_template: "Handle type B: {{input}}"
+    model: gpt-3.5-turbo
+
+edges:
+  - source_id: classifier
+    target_id: path_a
+    condition_type: dsl
+    condition: "output.type == 'A'"
+    priority: 10
+
+  - source_id: classifier
+    target_id: path_b
+    condition_type: dsl
+    condition: "output.type == 'B'"
+    priority: 5
+
+entry_nodes:
+  - classifier
+
+exit_nodes:
+  - path_a
+  - path_b

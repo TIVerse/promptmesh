@@ -1,0 +1,25 @@
+{
+  "simple_inputs": {
+    "name": "Test User",
+    "message": "Hello World",
+    "value": 42
+  },
+  "conditional_inputs": {
+    "input": "Sample input for classification",
+    "category": "technical",
+    "priority": "high"
+  },
+  "complex_inputs": {
+    "input": "Complex test scenario",
+    "context": "Multi-path execution",
+    "parameters": {
+      "parallel": true,
+      "depth": 3
+    }
+  },
+  "rag_inputs": {
+    "query": "What is prompt engineering?",
+    "top_k": 5,
+    "collection": "knowledge_base"
+  }
+}
